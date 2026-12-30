@@ -6,10 +6,29 @@
 
 <h1 align="center">⚓ Context Budget</h1>
 
+See when a long AI conversation is getting crowded. The meter combines signals such as saved note size, log length and session age so your app can choose how much material to load next.
+
+## When should the assistant load less history?
+
+In the demo, 40 KB of notes and 120 log lines in a 10-minute session produce `FULL`. With 460 KB, 4,800 lines and 170 minutes, the meter returns `EMERGENCY` and recommends trimming. The report shows how much each signal contributed.
+
+- **Keep a long chat useful** — Use the warning to load a short summary and the most recent records, leaving room for the current question.
+- **Catch growing instructions** — Set a size ceiling for the files you include in every request. Check a proposed edit against it before the extra text becomes a recurring cost.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. Compare `memory-size`, `log-lines` and `session-min` under each scenario to see what drove the change.
+
+The meter estimates pressure from your chosen signals. Use the model’s own token counts when an exact limit matters.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>Measure how full your agent's context is getting, pick a load mode, budget tokens — and lock a bloat ratchet on every context-hot file so growth past its ceiling fires the day it happens.</b><br>
   <sub>Context Budget keeps a long-running LLM agent from capsizing under its own context. Register the signals that predict pressure — memory-file size, log line-counts, session age, task count, anything — each with comfortable/stressed/critical thresholds and a weight. Context Budget blends them into a single 0–1 pressure score and picks a load mode: FULL, COMPRESSED, or EMERGENCY. Pair it with a token budget (a cheap chars-based estimate or your own tokenizer) to decide how much history to keep, when to summarize, and when to hard-trim. Pure Node, zero dependencies, never throws — a small keel for agents that run for hours.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-6E8BF0" alt="MIT">
