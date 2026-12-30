@@ -20,6 +20,18 @@ In the demo, 40 KB of notes and 120 log lines in a 10-minute session produce `FU
 
 The meter estimates pressure from your chosen signals. Use the model’s own token counts when an exact limit matters.
 
+## Decide when to replace a long transcript with a handoff note
+
+An assistant may keep loading a full interview transcript on every turn, even when the editor now needs only the approved quotes and the latest correction.
+
+**Worked example** — Configure two equally weighted signals. Put transcript size at its critical level and session age at its comfortable level. The resulting pressure should be 0.5, which selects `COMPRESSED` under the defaults. Move age to its stressed level. Pressure rises to 0.75, so `shouldCompact()` should return true. Inspect the contribution of each signal.
+
+**What you gain** — The editor can test when the app switches to a shorter handoff and compare the retained quotes with the original before relying on it.
+
+**When to keep it simple** — For a short chat, load the source directly. Pressure is a heuristic. Your app chooses what to keep and performs the compression.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
